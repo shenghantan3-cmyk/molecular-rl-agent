@@ -1,0 +1,56 @@
+# AReaL 配置文件
+# 用于 Agentic RL 训练
+
+# ============ 基础配置 ============
+project: "molecular-rl-agent"
+experiment: "baseline"
+seed: 42
+
+# ============ 训练配置 ============
+training:
+  total_timesteps: 1000000
+  batch_size: 64
+  learning_rate: 3e-4
+  n_envs: 8
+  n_steps: 2048
+  gamma: 0.99          # 折扣因子
+  gae_lambda: 0.95     # GAE 参数
+  clip_epsilon: 0.2    # PPO clip
+  entropy_coef: 0.01   # 熵正则化
+  value_loss_coef: 0.5  # 价值损失权重
+
+# ============ 模型配置 ============
+model:
+  hidden_size: 256
+  policy_net: "mlp"
+  value_net: "mlp"
+
+# ============ 奖励函数配置 ============
+reward:
+  activity_weight: 0.4      # 活性权重
+  synthesizability_weight: 0.3  # 可合成性权重
+  toxicity_weight: -0.2     # 毒性权重（负值）
+  diversity_weight: 0.1      # 多样性权重
+
+# ============ AReaL 网关配置 ============
+areal:
+  gateway_url: "http://localhost:8080"  # AReaL 服务地址
+  api_key: "sk-areal-key"                 # API Key
+  sync_interval: 10                       # 同步间隔
+
+# ============ 评估配置 ============
+eval:
+  eval_freq: 5000
+  n_eval_episodes: 10
+
+# ============ 日志配置 ============
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  save_model_freq: 10000
+
+# ============ 分子生成配置 ============
+molecule:
+  max_length: 100      # SMILES 最大长度
+  atom_types: ["C", "N", "O", "S", "F", "Cl", "Br", "I"]
+  n_properties: 4      # 性质预测数量
